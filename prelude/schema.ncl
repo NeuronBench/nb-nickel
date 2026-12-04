@@ -26,11 +26,19 @@ fun helpers => {
     frames | Array (Array (Number)) | doc "A stream of images instead of a painting: frame k (row-major cell values) shows from `k * frame_sec` of simulated time, cycling." | optional,
     height | std.number.Integer,
     initial | Array (Number) | doc "Starting cell values in -1..1, row-major; empty for all zeros." | optional,
+    knobs | CanvasKnobs | doc "Sliders under the canvas that change its current at once, without reloading the scene." | optional,
     labels | Array (std.number.Integer) | doc "A label per frame (a digit's class, say), for readouts." | optional,
     max_uamps_per_square_cm | Number,
     name | String | doc "Shown as the window title; the painting is kept across reloads while the name and size stay the same.",
     taps | Array (SegmentRef) | doc "The segment under each cell, row-major (`width * height` of them).",
     width | std.number.Integer,
+  },
+
+  # Live sliders of a canvas: cell (column, row) injects `max_uamps_per_square_cm * (gain * value + offset + tilt * column / (width - 1))`. A knob left out stays at its neutral value (gain 1, offset 0, tilt 0). Their settings are kept across reloads along with the painting.
+  CanvasKnobs = {
+    gain | helpers.Nullable (Knob) | doc "Multiplies the painted values (a brightness, say)." | optional,
+    offset | helpers.Nullable (Knob) | doc "Added to every cell (a uniform background)." | optional,
+    tilt | helpers.Nullable (Knob) | doc "Added in proportion to the column: 0 at the left edge, the knob's value at the right edge (a gradient across the grid)." | optional,
   },
 
   Channel = {
@@ -91,6 +99,14 @@ fun helpers => {
     cl | Number,
     k | Number,
     na | Number,
+  },
+
+  # A slider: its label, range and starting value.
+  Knob = {
+    initial | Number,
+    label | String,
+    max | Number,
+    min | Number,
   },
 
   Location = {
