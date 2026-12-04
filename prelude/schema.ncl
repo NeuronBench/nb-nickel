@@ -158,6 +158,18 @@ fun helpers => {
       type | Dyn,
       name | String,
     },
+    Switch = {
+      type | Dyn,
+      initial | Bool,
+      label | String,
+    },
+    Slider = {
+      type | Dyn,
+      initial | Number,
+      label | String,
+      max | Number,
+      min | Number,
+    },
   },
 
   # What a model output drives.
